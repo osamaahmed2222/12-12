@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>12 / 12 — لنونتي</title>
+  <style>
+    :root {
+      --cream: #fff8f1;
+      --pink: #ff6f91;
+      --deep: #6d214f;
+      --gold: #d8a64f;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      overflow: hidden;
+      color: #fff;
+      font-family: "Tahoma", "Arial", sans-serif;
+      background:
+        radial-gradient(circle at 18% 20%, rgba(255,255,255,.18) 0 2px, transparent 3px),
+        radial-gradient(circle at 82% 70%, rgba(255,255,255,.12) 0 2px, transparent 3px),
+        linear-gradient(135deg, #2b102f 0%, #7b2454 55%, #bd5f79 100%);
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 20px;
+      border: 1px solid rgba(255, 214, 166, .38);
+      border-radius: 28px;
+      pointer-events: none;
+    }
+
+    .hearts {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .heart {
+      position: absolute;
+      bottom: -40px;
+      color: rgba(255, 196, 201, .45);
+      font-size: var(--size);
+      animation: float var(--duration) linear infinite;
+      animation-delay: var(--delay);
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+      12% { opacity: .8; }
+      100% { transform: translateY(-110vh) rotate(35deg); opacity: 0; }
+    }
+
+    main {
+      position: relative;
+      z-index: 2;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 44px 24px;
+    }
+
+    .card {
+      width: min(680px, 92vw);
+      text-align: center;
+      animation: appear 1.1s ease-out both;
+    }
+
+    @keyframes appear {
+      from { opacity: 0; transform: translateY(24px) scale(.98); }
+      to { opacity: 1; transform: none; }
+    }
+
+    .date {
+      display: inline-flex;
+      direction: ltr;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 20px;
+      color: #ffe0b8;
+      font-size: clamp(18px, 3vw, 24px);
+      letter-spacing: 10px;
+      text-shadow: 0 2px 18px rgba(255, 196, 132, .25);
+    }
+
+    .date span {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 16px var(--gold);
+    }
+
+    .to-you {
+      margin: 0 0 8px;
+      color: #f3c7b8;
+      font-size: 15px;
+      letter-spacing: 1px;
+    }
+
+    h1 {
+      margin: 0 0 18px;
+      font-size: clamp(48px, 11vw, 94px);
+      line-height: 1.05;
+      font-weight: 800;
+      background: linear-gradient(135deg, #fff 20%, #ffd5ca 75%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .message {
+      max-width: 560px;
+      margin: 0 auto 30px;
+      color: #fff5ef;
+      font-size: clamp(17px, 2.5vw, 21px);
+      line-height: 2;
+      text-wrap: balance;
+    }
+
+    .seal {
+      width: 102px;
+      height: 102px;
+      margin: 0 auto 28px;
+      border: 1px solid rgba(255, 224, 184, .72);
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 42px;
+      background: rgba(255,255,255,.07);
+      box-shadow: 0 14px 40px rgba(30, 8, 30, .18);
+      cursor: pointer;
+      transition: transform .25s ease, background .25s ease;
+      animation: breathe 2.4s ease-in-out infinite;
+      user-select: none;
+    }
+
+    .seal:hover {
+      transform: scale(1.06);
+      background: rgba(255,255,255,.12);
+    }
+
+    @keyframes breathe {
+      50% { box-shadow: 0 14px 50px rgba(255, 176, 192, .28); }
+    }
+
+    button {
+      border: 1px solid rgba(255,255,255,.34);
+      border-radius: 999px;
+      padding: 14px 24px;
+      color: #fff;
+      background: rgba(255,255,255,.08);
+      font: inherit;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      transition: .25s ease;
+    }
+
+    button:hover {
+      background: #fff;
+      color: var(--deep);
+      transform: translateY(-2px);
+    }
+
+    .sound-control {
+      position: fixed;
+      top: 34px;
+      left: 34px;
+      z-index: 5;
+      width: 46px;
+      height: 46px;
+      padding: 0;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 18px;
+    }
+
+    .letter {
+      max-height: 0;
+      overflow: hidden;
+      opacity: 0;
+      transition: max-height .8s ease, opacity .6s ease, margin .6s ease;
+    }
+
+    .letter.open {
+      max-height: 360px;
+      opacity: 1;
+      margin-top: 24px;
+    }
+
+    .letter p {
+      margin: 0 auto;
+      max-width: 520px;
+      padding: 18px 20px;
+      border-right: 2px solid rgba(255, 224, 184, .72);
+      color: #ffe8dc;
+      line-height: 2;
+      background: rgba(255,255,255,.05);
+      border-radius: 14px 0 14px 14px;
+    }
+
+    .reason {
+      min-height: 118px;
+      max-width: 520px;
+      margin: 20px auto 0;
+      padding: 18px 22px;
+      display: none;
+      place-items: center;
+      border-radius: 18px;
+      color: #ffe9df;
+      background: linear-gradient(145deg, rgba(255,255,255,.12), rgba(255,255,255,.04));
+      border: 1px solid rgba(255, 224, 184, .18);
+      box-shadow: 0 18px 50px rgba(28, 6, 27, .16);
+      line-height: 1.9;
+    }
+
+    .reason.show {
+      display: grid;
+      animation: reveal .5s ease both;
+    }
+
+    @keyframes reveal {
+      from { opacity: 0; transform: translateY(8px) scale(.98); }
+      to { opacity: 1; transform: none; }
+    }
+
+    .reason-number {
+      display: block;
+      margin-bottom: 5px;
+      color: #f4c989;
+      direction: ltr;
+      font-size: 13px;
+      letter-spacing: 4px;
+    }
+
+    @media (max-height: 650px) {
+      main { padding-block: 28px; }
+      .seal { width: 82px; height: 82px; font-size: 34px; margin-bottom: 18px; }
+      .message { margin-bottom: 20px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="hearts" aria-hidden="true" id="hearts"></div>
+  <button class="sound-control" id="soundButton" type="button" aria-label="تشغيل الأغنية" title="تشغيل الأغنية">♪</button>
+  <audio id="song" loop preload="metadata" autoplay muted>
+    <source src="Albumaty.Com_abdallh_salm_aza_btrwh%20(1).mp3" type="audio/mpeg">
+  </audio>
+
+  <main>
+    <section class="card">
+      <div class="date">12 <span></span> 12</div>
+      <p class="to-you">في يوم زي ده حبيت أقولك حاجة</p>
+      <h1> لنونتي</h1>
+
+      <div class="seal" id="seal" role="button" tabindex="0" aria-label="افتحي الهدية">♥</div>
+      <button id="button" type="button">افتحي رسالتك الصغيرة</button>
+
+      <div class="letter" id="letter" aria-live="polite">
+        <p>
+          احبك واحب وجودك دايما واحب اشوفك مبسوطه الله يديمك لي وما يحرمنيش منك 🫰🏻❤️  
+        </p>
+      </div>
+
+      <div class="reason" id="reason" aria-live="polite"></div>
+      <button id="reasonButton" type="button" style="margin-top:18px">شوفي 12 حاجة بحبها فيك   </button>
+    </section>
+  </main>
+
+  <script>
+    const hearts = document.getElementById("hearts");
+    for (let i = 0; i < 24; i++) {
+      const heart = document.createElement("span");
+      heart.className = "heart";
+      heart.textContent = i % 3 === 0 ? "♡" : "♥";
+      heart.style.left = `${Math.random() * 100}%`;
+      heart.style.setProperty("--size", `${14 + Math.random() * 22}px`);
+      heart.style.setProperty("--duration", `${8 + Math.random() * 9}s`);
+      heart.style.setProperty("--delay", `${Math.random() * -15}s`);
+      hearts.appendChild(heart);
+    }
+
+    const seal = document.getElementById("seal");
+    const button = document.getElementById("button");
+    const letter = document.getElementById("letter");
+
+    function openLetter() {
+      letter.classList.toggle("open");
+      button.textContent = letter.classList.contains("open")
+        ? "أغلقي الرسالة"
+        : "افتحي رسالتك الصغيرة";
+    }
+
+    seal.addEventListener("click", openLetter);
+    seal.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        openLetter();
+      }
+    });
+    button.addEventListener("click", openLetter);
+
+    const reasons = [
+      "وجودك 🤍",
+      "حنيتك 🫂",
+      "كياتك 🥰",
+      "عيونك 👀",
+      "تفهمك 💭",
+      "شخصيتك ✨",
+      "دلعك 😌",
+      "اهتمامك 🫶",
+      "صوتك 🎧",
+      "أسلوبك 💐",
+      "ضحكتك 😊",
+      "طيبتك 🤍"
+    ];
+
+    let reasonIndex = 0;
+    const reason = document.getElementById("reason");
+    const reasonButton = document.getElementById("reasonButton");
+
+    reasonButton.addEventListener("click", () => {
+      const item = reasons[reasonIndex];
+      reason.innerHTML = `<div><span class="reason-number">${String(reasonIndex + 1).padStart(2, "0")} / 12</span>${item}</div>`;
+      reason.classList.remove("show");
+      void reason.offsetWidth;
+      reason.classList.add("show");
+      reasonIndex = (reasonIndex + 1) % reasons.length;
+      reasonButton.textContent = reasonIndex === 0 ? "نبدأ من الأول؟ ♥" : "حاجة تانية ♥";
+    });
+
+    const soundButton = document.getElementById("soundButton");
+    const song = document.getElementById("song");
+    song.volume = 0.7;
+
+    async function startSongWithSound() {
+      try {
+        song.muted = false;
+        await song.play();
+        soundButton.textContent = "Ⅱ";
+        soundButton.setAttribute("aria-label", "إيقاف الأغنية");
+        soundButton.title = "إيقاف الأغنية";
+      } catch (error) {
+        console.error("تعذر تشغيل الأغنية:", error);
+      }
+    }
+
+    song.play().catch(() => {});
+
+    document.addEventListener("pointerdown", (event) => {
+      if (!event.target.closest("#soundButton")) {
+        startSongWithSound();
+      }
+    }, { once: true });
+
+    soundButton.addEventListener("click", async () => {
+      if (song.paused || song.muted) {
+        await startSongWithSound();
+      } else {
+        song.pause();
+        soundButton.textContent = "♪";
+        soundButton.setAttribute("aria-label", "تشغيل الأغنية");
+        soundButton.title = "تشغيل الأغنية";
+      }
+    });
+  </script>
+</body>
+</html>
